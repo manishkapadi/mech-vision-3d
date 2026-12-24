@@ -37,9 +37,8 @@ export function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              <h1 className="text-display-large font-display font-bold text-text-primary mb-4 leading-tight">
-                FROM <span className="text-gradient">VISION</span> TO{' '}
-                <span className="text-gradient">REALITY</span>
+              <h1 className="text-display-large font-display font-bold text-gradient mb-4 leading-tight">
+                FROM VISION TO REALITY
               </h1>
               <p className="text-xl md:text-2xl font-display font-medium text-accent-primary mb-6">
                 Design Smarter. Build Faster. Innovate Freely.

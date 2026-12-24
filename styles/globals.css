@@ -131,7 +131,8 @@
   align-items: center;
   justify-content: center;
   background: radial-gradient(120% 120% at 50% 0%, #ffffff 0%, #eaf5f8 55%, #cfe6ee 100%);
-  transition: transform 900ms cubic-bezier(0.76, 0, 0.24, 1);
+  /* Keep in sync with SWIPE_MS in PageLoader.tsx, which unmounts the overlay. */
+  transition: transform 1100ms cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 #page-loader[data-exiting] {
@@ -140,46 +141,30 @@
 
 .loader-mark {
   position: relative;
-  width: min(42vw, 340px);
+  width: min(64vw, 540px);
+  /* No child image to give this height, so state the logo's own ratio. */
+  aspect-ratio: 300 / 70;
 }
 
-.loader-mark img {
-  display: block;
-  width: 100%;
-  animation: loader-layer-build 1700ms linear forwards;
-}
-
-/* Travels in lockstep with the clip edge above, so it reads as the print head
-   depositing each layer. Both animations must share timing and easing. */
-.loader-nozzle {
+/* Each slice shows a 1/12th window onto the same logo; together they
+   reassemble it. background-size must equal SLICE_COUNT * 100%. */
+.loader-slice {
   position: absolute;
-  left: -10%;
-  right: -10%;
-  height: 3px;
-  background: #8dc63f;
-  box-shadow: 0 0 16px 4px rgba(141, 198, 63, 0.8);
-  animation: loader-nozzle-rise 1700ms linear forwards;
+  top: 0;
+  bottom: 0;
+  background-image: url('/logo.svg');
+  background-repeat: no-repeat;
+  background-size: 1200% 100%;
+  animation: loader-slice-drop 1000ms cubic-bezier(0.22, 1.2, 0.36, 1) both;
 }
 
-@keyframes loader-layer-build {
+@keyframes loader-slice-drop {
   from {
-    clip-path: inset(100% 0 0 0);
+    transform: translateY(-130%);
+    opacity: 0;
   }
   to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes loader-nozzle-rise {
-  0% {
-    bottom: 0;
+    transform: translateY(0);
     opacity: 1;
-  }
-  88% {
-    opacity: 1;
-  }
-  100% {
-    bottom: 100%;
-    opacity: 0;
   }
 }
