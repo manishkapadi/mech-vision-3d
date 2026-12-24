@@ -20,7 +20,7 @@ export function Footer() {
                   src="/logo.svg"
                   alt="MechVision 3D"
                   width={300}
-                  height={100}
+                  height={70}
                   className="h-16 w-auto"
                 />
               </Link>

@@ -15,10 +15,10 @@ const EngineeringScene = lazy(() =>
 
 function SceneLoader() {
   return (
-    <div className="w-full h-full flex items-center justify-center bg-background-primary rounded-2xl">
+    <div className="w-full h-full flex items-center justify-center bg-background-dark rounded-2xl">
       <div className="text-center space-y-4">
-        <Loader2 className="w-12 h-12 text-accent-primary animate-spin mx-auto" />
-        <p className="text-sm text-text-secondary">Loading 3D Scene...</p>
+        <Loader2 className="w-12 h-12 text-accent-secondary animate-spin mx-auto" />
+        <p className="text-sm text-white/60">Loading 3D Scene...</p>
       </div>
     </div>
   )

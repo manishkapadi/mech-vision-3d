@@ -74,7 +74,7 @@ export function Header({ navItems = mainNav, logoutAction }: HeaderProps) {
               src="/logo.svg"
               alt="MechVision 3D"
               width={300}
-              height={100}
+              height={70}
               priority
               className="h-14 md:h-16 w-auto"
             />

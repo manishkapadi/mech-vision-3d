@@ -31,6 +31,9 @@ export const services: Service[] = [
     subservices: [
       'FDM 3D Printing',
       'SLA / Resin 3D Printing',
+      'SLS 3D Printing',
+      'DMLS (Metal 3D Printing)',
+      'Vacuum Casting (VC)',
       'Functional Prototypes',
       'Custom Parts & Components',
       'Product Prototyping',

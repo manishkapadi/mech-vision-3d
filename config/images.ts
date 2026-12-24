@@ -54,7 +54,7 @@ export const images = {
     },
   },
   intro: {
-    src: '/illustrations/who-we-are.jpg',
+    src: '/illustrations/who-we-are.png',
     alt: 'Product development workflow from concept sketches to 3D scanning, CAD processing and the final result',
     width: 900,
     height: 506,
