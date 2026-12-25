@@ -9,7 +9,7 @@ export const siteConfig = {
     instagram: '',
   },
   contact: {
-    email: 'jayshah9957@gmail.com',
+    email: 'info@mechvision3d.com',
     phone: '+91 70217 13899',
     address: 'Malad, Mumbai, Maharashtra',
   },

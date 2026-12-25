@@ -21,11 +21,15 @@ const FONT = "'Segoe UI',Roboto,Helvetica,Arial,sans-serif"
 let transporter: Transporter | undefined
 
 function getTransporter() {
+  const port = Number(process.env.SMTP_PORT ?? 465)
   transporter ??= nodemailer.createTransport({
-    service: 'gmail',
+    host: requireEnv('SMTP_HOST'),
+    port,
+    // 465 is implicit TLS; 587 starts plaintext and upgrades via STARTTLS.
+    secure: port === 465,
     auth: {
-      user: requireEnv('GMAIL_USER'),
-      pass: requireEnv('GMAIL_APP_PASSWORD'),
+      user: requireEnv('SMTP_USER'),
+      pass: requireEnv('SMTP_PASSWORD'),
     },
   })
   return transporter
@@ -152,7 +156,9 @@ ${escapeHtml(contact.address)}
 }
 
 function sender() {
-  return `"${siteConfig.name}" <${requireEnv('GMAIL_USER')}>`
+  // Zoho rejects a From that isn't the authenticated mailbox or one of its
+  // verified aliases, so this must stay tied to SMTP_USER.
+  return `"${siteConfig.name}" <${requireEnv('SMTP_USER')}>`
 }
 
 export function renderAdminNotification(enquiry: Enquiry, files: (EnquiryFile & { url: string | null })[]) {
