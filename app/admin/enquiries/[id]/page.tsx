@@ -2,7 +2,15 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Container } from '@/components/layout/Container'
 import { Section } from '@/components/layout/Section'
-import { ArrowLeft, Download, ExternalLink, FileText, Mail, Phone } from 'lucide-react'
+import {
+  ArrowLeft,
+  Download,
+  ExternalLink,
+  FileText,
+  Image as ImageIcon,
+  Mail,
+  Phone,
+} from 'lucide-react'
 import {
   formatDateTime,
   formatFileSize,
@@ -99,50 +107,54 @@ export default async function AdminEnquiryPage({ params }: { params: Promise<{ i
               {files.length === 0 ? (
                 <p className="text-sm text-text-secondary">No files attached.</p>
               ) : (
-                <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {files.map((file) => (
-                    <li key={file.path} className="border border-border rounded-lg overflow-hidden flex flex-col">
-                      <a
-                        href={file.viewUrl ?? undefined}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block aspect-[4/3] bg-background-primary"
-                        aria-label={`Open ${file.name}`}
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {files.map((file, index) => {
+                    const isImage = file.type.startsWith('image/')
+                    const Icon = isImage ? ImageIcon : FileText
+
+                    return (
+                      <li
+                        key={file.path}
+                        className="border border-border rounded-lg p-3 flex items-center gap-3"
                       >
-                        {file.type.startsWith('image/') && file.viewUrl ? (
-                          // eslint-disable-next-line @next/next/no-img-element -- short-lived signed URLs, nothing to optimise
-                          <img src={file.viewUrl} alt={file.name} className="w-full h-full object-contain" />
-                        ) : (
-                          <span className="w-full h-full flex flex-col items-center justify-center gap-2 text-text-secondary">
-                            <FileText className="w-10 h-10 text-accent-primary" />
-                            <span className="text-xs uppercase tracking-wide">PDF</span>
-                          </span>
-                        )}
-                      </a>
-                      <div className="p-3 border-t border-border space-y-3">
-                        <div className="flex items-center justify-between gap-2 text-sm">
-                          <span className="text-text-primary truncate" title={file.name}>
-                            {file.name}
-                          </span>
-                          <span className="text-xs text-text-secondary whitespace-nowrap">{formatFileSize(file.size)}</span>
+                        <span className="shrink-0 w-10 h-10 rounded-sm bg-background-primary flex items-center justify-center">
+                          <Icon className="w-5 h-5 text-accent-primary" />
+                        </span>
+
+                        <div className="min-w-0 flex-1">
+                          <div className="text-sm text-text-primary">File {index + 1}</div>
+                          <div className="text-xs text-text-secondary">
+                            {isImage ? 'Image' : 'PDF'} · {formatFileSize(file.size)}
+                          </div>
                         </div>
-                        <div className="flex gap-2">
+
+                        <div className="flex gap-2 shrink-0">
                           {file.viewUrl && (
-                            <Button href={file.viewUrl} external variant="outline" size="small" className="flex-1">
+                            <Button
+                              href={file.viewUrl}
+                              external
+                              variant="outline"
+                              size="small"
+                              className="!px-2.5"
+                              aria-label={`Open file ${index + 1}`}
+                            >
                               <ExternalLink className="w-4 h-4" />
-                              Open
                             </Button>
                           )}
                           {file.downloadUrl && (
-                            <Button href={file.downloadUrl} size="small" className="flex-1">
+                            <Button
+                              href={file.downloadUrl}
+                              size="small"
+                              className="!px-2.5"
+                              aria-label={`Download file ${index + 1}`}
+                            >
                               <Download className="w-4 h-4" />
-                              Download
                             </Button>
                           )}
                         </div>
-                      </div>
-                    </li>
-                  ))}
+                      </li>
+                    )
+                  })}
                 </ul>
               )}
             </div>
